@@ -1,0 +1,15 @@
+[package]
+name = "lite-serve"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"
+mime_guess = "2"
+percent-encoding = "2"
+tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread"] }
+
+[profile.release]
+strip = true
+codegen-units = 1
+lto = true
