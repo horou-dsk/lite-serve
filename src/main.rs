@@ -199,7 +199,7 @@ async fn render_directory(
       margin: 0 0 20px;
       font-size: 24px;
       font-weight: 650;
-      word-break: break-all;
+      overflow-wrap: anywhere;
     }
     table {
       width: 100%;
@@ -218,7 +218,8 @@ async fn render_directory(
     a {
       color: LinkText;
       text-decoration: none;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: normal;
     }
     a:hover {
       text-decoration: underline;
@@ -252,6 +253,20 @@ async fn render_directory(
     .copy-button:hover {
       background: color-mix(in srgb, CanvasText 8%, Canvas);
     }
+    @media (max-width: 640px) {
+      main {
+        padding: 24px 12px;
+      }
+      th, td {
+        padding: 10px 6px;
+      }
+      .kind, .action {
+        display: none;
+      }
+      .size {
+        width: 72px;
+      }
+    }
     #copy-tip {
       position: fixed;
       left: 50%;
@@ -279,11 +294,11 @@ async fn render_directory(
     html.push_str("    <h1>");
     html.push_str(&escape_html(request_path));
     html.push_str("</h1>\n");
-    html.push_str("    <table>\n      <thead><tr><th>名称</th><th class=\"kind\">类型</th><th class=\"size\">大小</th><th class=\"action\">操作</th></tr></thead>\n      <tbody>\n");
+    html.push_str("    <table>\n      <thead><tr><th class=\"name\">名称</th><th class=\"kind\">类型</th><th class=\"size\">大小</th><th class=\"action\">操作</th></tr></thead>\n      <tbody>\n");
 
     if directory != root {
         let parent_href = parent_href(request_path);
-        html.push_str("        <tr><td><a href=\"");
+        html.push_str("        <tr><td class=\"name\"><a href=\"");
         html.push_str(&escape_html(&parent_href));
         html.push_str("\">../</a></td><td class=\"kind\">目录</td><td class=\"size\"></td><td class=\"action\"></td></tr>\n");
     }
@@ -297,7 +312,7 @@ async fn render_directory(
             display_name.into_owned()
         };
 
-        html.push_str("        <tr><td><a class=\"entry-link\" href=\"");
+        html.push_str("        <tr><td class=\"name\"><a class=\"entry-link\" href=\"");
         html.push_str(&escape_html(&href));
         html.push_str("\" data-copy-path=\"");
         html.push_str(&escape_html(&href));
